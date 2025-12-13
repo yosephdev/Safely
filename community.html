@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Connect with a community of solo female travelers. Share experiences, safety tips, and get support from experienced travelers.">
+    <meta name="keywords" content="travel community, female travelers, travel reviews, safety tips, travel stories">
+    <title>Community - Safely Travel Safety Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --forest-green: #2D5A3D;
+            --terracotta: #C4704A;
+            --sage: #A8B5A0;
+            --cream: #F7F5F3;
+            --charcoal: #3A3A3A;
+            --gold: #D4B896;
+            --safety-green: #6B8E5A;
+            --alert-amber: #D4A574;
+            --error-coral: #C67B5C;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--cream);
+            color: var(--charcoal);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, var(--forest-green), var(--terracotta));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .safety-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(45, 90, 61, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .safety-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(45, 90, 61, 0.15);
+        }
+        
+        .emergency-btn {
+            background: linear-gradient(135deg, var(--error-coral), #B85C3E);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(198, 123, 92, 0.7); }
+            50% { box-shadow: 0 0 0 10px rgba(198, 123, 92, 0); }
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: var(--terracotta);
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--terracotta);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .nav-link.active {
+            color: var(--forest-green);
+        }
+        
+        .nav-link.active::after {
+            width: 100%;
+            background: var(--forest-green);
+        }
+        
+        .review-card {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .review-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(45, 90, 61, 0.15);
+        }
+        
+        .star-rating {
+            color: var(--gold);
+        }
+        
+        .star-input {
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .star-input:hover {
+            transform: scale(1.2);
+        }
+        
+        .mentor-card {
+            background: linear-gradient(135deg, rgba(107, 142, 90, 0.1), rgba(168, 181, 160, 0.1));
+            border: 2px solid rgba(107, 142, 90, 0.2);
+        }
+        
+        .buddy-card {
+            background: linear-gradient(135deg, rgba(196, 112, 74, 0.1), rgba(212, 165, 116, 0.1));
+            border: 2px solid rgba(196, 112, 74, 0.2);
+        }
+        
+        .filter-tab {
+            transition: all 0.3s ease;
+        }
+        
+        .filter-tab.active {
+            background-color: var(--forest-green);
+            color: white;
+        }
+        
+        .review-form {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+        
+        .review-form.expanded {
+            max-height: 1000px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="bg-white/90 backdrop-blur-md border-b border-sage/20 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="text-2xl font-bold gradient-text">Safely</div>
+                    <div class="ml-2 text-sm text-sage">Solo Female Travel Safety</div>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="nav-link text-charcoal">Dashboard</a>
+                    <a href="destinations.html" class="nav-link text-charcoal">Destinations</a>
+                    <a href="community.html" class="nav-link active text-forest-green font-medium">Community</a>
+                </div>
+                <button class="emergency-btn text-white px-4 py-2 rounded-lg font-semibold text-sm">
+                    🚨 Emergency SOS
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <section class="py-12 bg-gradient-to-r from-forest-green/5 to-sage/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h1 class="text-4xl font-bold gradient-text mb-4">Community Hub</h1>
+                <p class="text-xl text-charcoal/80 mb-8">
+                    Connect with fellow travelers, share experiences, and build a safer travel community together
+                </p>
+                
+                <!-- Community Stats -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
+                    <div class="safety-card rounded-xl p-6">
+                        <div class="text-3xl font-bold text-forest-green mb-2">50,000+</div>
+                        <div class="text-sm text-charcoal/70">Community Members</div>
+                    </div>
+                    <div class="safety-card rounded-xl p-6">
+                        <div class="text-3xl font-bold text-terracotta mb-2">25,000+</div>
+                        <div class="text-sm text-charcoal/70">Safety Reviews</div>
+                    </div>
+                    <div class="safety-card rounded-xl p-6">
+                        <div class="text-3xl font-bold text-safety-green mb-2">5,000+</div>
+                        <div class="text-sm text-charcoal/70">Active Mentors</div>
+                    </div>
+                    <div class="safety-card rounded-xl p-6">
+                        <div class="text-3xl font-bold text-gold mb-2">98%</div>
+                        <div class="text-sm text-charcoal/70">Positive Experiences</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                
+                <!-- Reviews Feed -->
+                <div class="lg:col-span-2">
+                    <div class="safety-card rounded-2xl p-8">
+                        <div class="flex justify-between items-center mb-6">
+                            <h2 class="text-2xl font-bold text-forest-green">Safety Reviews</h2>
+                            <button onclick="toggleReviewForm()" class="bg-terracotta text-white px-4 py-2 rounded-lg font-semibold hover:bg-opacity-90 transition-all">
+                                Write Review
+                            </button>
+                        </div>
+                        
+                        <!-- Review Filters -->
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <button class="filter-tab px-4 py-2 border border-sage text-sage rounded-lg hover:bg-sage hover:text-white active" data-filter="all">
+                                All Reviews
+                            </button>
+                            <button class="filter-tab px-4 py-2 border border-sage text-sage rounded-lg hover:bg-sage hover:text-white" data-filter="recent">
+                                Recent
+                            </button>
+                            <button class="filter-tab px-4 py-2 border border-sage text-sage rounded-lg hover:bg-sage hover:text-white" data-filter="high-rated">
+                                High Rated
+                            </button>
+                            <button class="filter-tab px-4 py-2 border border-sage text-sage rounded-lg hover:bg-sage hover:text-white" data-filter="my-reviews">
+                                My Reviews
+                            </button>
+                        </div>
+                        
+                        <!-- Review Submission Form -->
+                        <div id="review-form" class="review-form mb-6">
+                            <div class="bg-sage/10 rounded-xl p-6">
+                                <h3 class="text-lg font-semibold text-charcoal mb-4">Share Your Safety Experience</h3>
+                                <form id="safety-review-form">
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                                        <div>
+                                            <label class="block text-sm font-medium text-charcoal mb-2">Destination</label>
+                                            <select id="review-destination" class="w-full p-3 border border-sage/30 rounded-lg focus:outline-none focus:border-terracotta">
+                                                <option value="">Select destination...</option>
+                                                <option value="reykjavik">Reykjavik, Iceland</option>
+                                                <option value="tokyo">Tokyo, Japan</option>
+                                                <option value="lisbon">Lisbon, Portugal</option>
+                                                <option value="marrakech">Marrakech, Morocco</option>
+                                                <option value="bangkok">Bangkok, Thailand</option>
+                                                <option value="paris">Paris, France</option>
+                                            </select>
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm font-medium text-charcoal mb-2">Travel Type</label>
+                                            <select id="review-type" class="w-full p-3 border border-sage/30 rounded-lg focus:outline-none focus:border-terracotta">
+                                                <option value="solo">Solo Travel</option>
+                                                <option value="group">Group Travel</option>
+                                                <option value="business">Business Travel</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Safety Ratings -->
+                                    <div class="mb-4">
+                                        <label class="block text-sm font-medium text-charcoal mb-3">Safety Ratings</label>
+                                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                            <div>
+                                                <label class="block text-xs text-charcoal/70 mb-1">Street Safety</label>
+                                                <div class="star-input flex gap-1" data-rating="street">
+                                                    <span class="text-2xl" data-value="1">☆</span>
+                                                    <span class="text-2xl" data-value="2">☆</span>
+                                                    <span class="text-2xl" data-value="3">☆</span>
+                                                    <span class="text-2xl" data-value="4">☆</span>
+                                                    <span class="text-2xl" data-value="5">☆</span>
+                                                </div>
+                                            </div>
+                                            <div>
+                                                <label class="block text-xs text-charcoal/70 mb-1">Transportation</label>
+                                                <div class="star-input flex gap-1" data-rating="transport">
+                                                    <span class="text-2xl" data-value="1">☆</span>
+                                                    <span class="text-2xl" data-value="2">☆</span>
+                                                    <span class="text-2xl" data-value="3">☆</span>
+                                                    <span class="text-2xl" data-value="4">☆</span>
+                                                    <span class="text-2xl" data-value="5">☆</span>
+                                                </div>
+                                            </div>
+                                            <div>
+                                                <label class="block text-xs text-charcoal/70 mb-1">Accommodation</label>
+                                                <div class="star-input flex gap-1" data-rating="accommodation">
+                                                    <span class="text-2xl" data-value="1">☆</span>
+                                                    <span class="text-2xl" data-value="2">☆</span>
+                                                    <span class="text-2xl" data-value="3">☆</span>
+                                                    <span class="text-2xl" data-value="4">☆</span>
+                                                    <span class="text-2xl" data-value="5">☆</span>
+                                                </div>
+                                            </div>
+                                            <div>
+                                                <label class="block text-xs text-charcoal/70 mb-1">Nightlife</label>
+                                                <div class="star-input flex gap-1" data-rating="nightlife">
+                                                    <span class="text-2xl" data-value="1">☆</span>
+                                                    <span class="text-2xl" data-value="2">☆</span>
+                                                    <span class="text-2xl" data-value="3">☆</span>
+                                                    <span class="text-2xl" data-value="4">☆</span>
+                                                    <span class="text-2xl" data-value="5">☆</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="mb-4">
+                                        <label class="block text-sm font-medium text-charcoal mb-2">Your Experience</label>
+                                        <textarea id="review-text" rows="4" placeholder="Share your safety experience, tips, and any incidents..." 
+                                                  class="w-full p-3 border border-sage/30 rounded-lg focus:outline-none focus:border-terracotta resize-none"></textarea>
+                                    </div>
+                                    
+                                    <div class="mb-4">
+                                        <label class="flex items-center">
+                                            <input type="checkbox" id="anonymous-review" class="mr-3">
+                                            <span class="text-sm text-charcoal">Post anonymously</span>
+                                        </label>
+                                    </div>
+                                    
+                                    <div class="flex gap-3">
+                                        <button type="button" onclick="cancelReview()" class="flex-1 border-2 border-sage text-sage py-3 rounded-lg font-semibold hover:bg-sage hover:text-white transition-all">
+                                            Cancel
+                                        </button>
+                                        <button type="submit" class="flex-1 bg-forest-green text-white py-3 rounded-lg font-semibold hover:bg-opacity-90 transition-all">
+                                            Submit Review
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                        
+                        <!-- Reviews List -->
+                        <div id="reviews-container" class="space-y-6">
+                            <!-- Reviews will be populated here -->
+                        </div>
+                        
+                        <!-- Load More Button -->
+                        <div class="text-center mt-8">
+                            <button onclick="loadMoreReviews()" class="bg-sage text-white px-6 py-3 rounded-lg font-semibold hover:bg-opacity-90 transition-all">
+                                Load More Reviews
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Community Support Panel -->
+                <div class="lg:col-span-1">
+                    <div class="space-y-6">
+                        
+                        <!-- Peer Mentorship -->
+                        <div class="safety-card rounded-2xl p-6">
+                            <h3 class="text-xl font-bold text-forest-green mb-4">Find a Mentor</h3>
+                            <p class="text-charcoal/70 text-sm mb-4">
+                                Connect with experienced solo female travelers who can guide and support you.
+                            </p>
+                            
+                            <div class="space-y-3 mb-4">
+                                <div class="mentor-card rounded-lg p-4">
+                                    <div class="flex items-center mb-3">
+                                        <div class="w-10 h-10 bg-safety-green rounded-full flex items-center justify-center text-white font-bold mr-3">
+                                            S
+                                        </div>
+                                        <div>
+                                            <div class="font-semibold text-sm">Sarah Chen</div>
+                                            <div class="text-xs text-charcoal/60">50+ countries visited</div>
+                                        </div>
+                                    </div>
+                                    <p class="text-xs text-charcoal/70 mb-2">Specializes in Asia & Europe solo travel</p>
+                                    <button onclick="connectMentor('sarah')" class="w-full bg-safety-green text-white py-2 rounded-lg text-sm font-semibold hover:bg-opacity-90 transition-all">
+                                        Connect
+                                    </button>
+                                </div>
+                                
+                                <div class="mentor-card rounded-lg p-4">
+                                    <div class="flex items-center mb-3">
+                                        <div class="w-10 h-10 bg-terracotta rounded-full flex items-center justify-center text-white font-bold mr-3">
+                                            M
+                                        </div>
+                                        <div>
+                                            <div class="font-semibold text-sm">Maria Rodriguez</div>
+                                            <div class="text-xs text-charcoal/60">Safety expert & trainer</div>
+                                        </div>
+                                    </div>
+                                    <p class="text-xs text-charcoal/70 mb-2">Former security professional</p>
+                                    <button onclick="connectMentor('maria')" class="w-full bg-safety-green text-white py-2 rounded-lg text-sm font-semibold hover:bg-opacity-90 transition-all">
+                                        Connect
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <button onclick="findMentor()" class="w-full border-2 border-forest-green text-forest-green py-3 rounded-lg font-semibold hover:bg-forest-green hover:text-white transition-all">
+                                Find My Mentor
+                            </button>
+                        </div>
+                        
+                        <!-- Safety Buddy System -->
+                        <div class="safety-card rounded-2xl p-6">
+                            <h3 class="text-xl font-bold text-terracotta mb-4">Find a Safety Buddy</h3>
+                            <p class="text-charcoal/70 text-sm mb-4">
+                                Connect with other travelers heading to the same destination for mutual support.
+                            </p>
+                            
+                            <div class="space-y-3 mb-4">
+                                <div class="buddy-card rounded-lg p-4">
+                                    <div class="flex items-center mb-3">
+                                        <div class="w-10 h-10 bg-terracotta rounded-full flex items-center justify-center text-white font-bold mr-3">
+                                            A
+                                        </div>
+                                        <div>
+                                            <div class="font-semibold text-sm">Anna K.</div>
+                                            <div class="text-xs text-charcoal/60">Traveling to Tokyo, March 2024</div>
+                                        </div>
+                                    </div>
+                                    <p class="text-xs text-charcoal/70 mb-2">First time in Japan, looking for exploration buddy</p>
+                                    <button onclick="connectBuddy('anna')" class="w-full bg-terracotta text-white py-2 rounded-lg text-sm font-semibold hover:bg-opacity-90 transition-all">
+                                        Connect
+                                    </button>
+                                </div>
+                                
+                                <div class="buddy-card rounded-lg p-4">
+                                    <div class="flex items-center mb-3">
+                                        <div class="w-10 h-10 bg-alert-amber rounded-full flex items-center justify-center text-white font-bold mr-3">
+                                            J
+                                        </div>
+                                        <div>
+                                            <div class="font-semibold text-sm">Jessica M.</div>
+                                            <div class="text-xs text-charcoal/60">Lisbon, April 2024</div>
+                                        </div>
+                                    </div>
+                                    <p class="text-xs text-charcoal/70 mb-2">Experienced traveler, happy to guide newcomers</p>
+                                    <button onclick="connectBuddy('jessica')" class="w-full bg-terracotta text-white py-2 rounded-lg text-sm font-semibold hover:bg-opacity-90 transition-all">
+                                        Connect
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <button onclick="findBuddy()" class="w-full border-2 border-terracotta text-terracotta py-3 rounded-lg font-semibold hover:bg-terracotta hover:text-white transition-all">
+                                Find My Buddy
+                            </button>
+                        </div>
+                        
+                        <!-- Success Stories -->
+                        <div class="safety-card rounded-2xl p-6">
+                            <h3 class="text-xl font-bold text-sage mb-4">Success Stories</h3>
+                            <div class="space-y-4">
+                                <div class="border-l-4 border-safety-green pl-4">
+                                    <p class="text-sm text-charcoal/80 mb-2">
+                                        "Thanks to the community's advice, I felt confident traveling solo for the first time!"
+                                    </p>
+                                    <div class="flex items-center">
+                                        <div class="w-6 h-6 bg-safety-green rounded-full flex items-center justify-center text-white text-xs font-bold mr-2">
+                                            E
+                                        </div>
+                                        <span class="text-xs text-charcoal/60">Emma, Iceland</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="border-l-4 border-terracotta pl-4">
+                                    <p class="text-sm text-charcoal/80 mb-2">
+                                        "My mentor's tips saved me from a potentially unsafe situation."
+                                    </p>
+                                    <div class="flex items-center">
+                                        <div class="w-6 h-6 bg-terracotta rounded-full flex items-center justify-center text-white text-xs font-bold mr-2">
+                                            L
+                                        </div>
+                                        <span class="text-xs text-charcoal/60">Lisa, Morocco</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-charcoal text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <div class="text-3xl font-bold gradient-text mb-4">Safely</div>
+                <p class="text-white/80 mb-6">Empowering women to travel with confidence and safety</p>
+                <div class="text-sm text-white/60">
+                    © 2024 Safely. Built with ❤️ for the solo female travel community.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+    <script>
+        // Community page specific functionality
+        let reviewRatings = {};
+        let currentReviews = [];
+        let reviewFilters = {
+            type: 'all',
+            destination: '',
+            rating: 0
+        };
+        
+        // Sample reviews data
+        const sampleReviews = [
+            {
+                id: 1,
+                name: 'Sarah Chen',
+                destination: 'Tokyo, Japan',
+                avatar: 'S',
+                color: '#C4704A',
+                rating: {
+                    street: 5,
+                    transport: 5,
+                    accommodation: 4,
+                    nightlife: 4
+                },
+                text: 'Tokyo is incredibly safe for solo female travelers! The women-only train cars during rush hour are a game-changer. I felt secure walking around even at night. The only thing to watch out for is the language barrier in emergency situations - definitely download a translation app.',
+                timestamp: '2 hours ago',
+                helpful: 24,
+                type: 'solo',
+                verified: true
+            },
+            {
+                id: 2,
+                name: 'Maria Rodriguez',
+                destination: 'Reykjavik, Iceland',
+                avatar: 'M',
+                color: '#6B8E5A',
+                rating: {
+                    street: 5,
+                    transport: 5,
+                    accommodation: 5,
+                    nightlife: 5
+                },
+                text: 'Iceland lives up to its reputation as the safest country in the world! I rented a car and drove the Ring Road solo without any issues. The locals are incredibly helpful and trustworthy. Even hitchhiking (which I normally wouldn\'t do) is considered safe here.',
+                timestamp: '5 hours ago',
+                helpful: 31,
+                type: 'solo',
+                verified: true
+            },
+            {
+                id: 3,
+                name: 'Aisha Patel',
+                destination: 'Marrakech, Morocco',
+                avatar: 'A',
+                color: '#D4A574',
+                rating: {
+                    street: 3,
+                    transport: 3,
+                    accommodation: 4,
+                    nightlife: 2
+                },
+                text: 'Morocco requires more preparation but is absolutely worth it! Book a female guide through verified agencies, dress conservatively, and learn basic Arabic phrases. The souks can be overwhelming with unwanted attention, but having a local female contact makes all the difference.',
+                timestamp: '1 day ago',
+                helpful: 18,
+                type: 'group',
+                verified: true
+            },
+            {
+                id: 4,
+                name: 'Emma Thompson',
+                destination: 'Lisbon, Portugal',
+                avatar: 'E',
+                color: '#A8B5A0',
+                rating: {
+                    street: 4,
+                    transport: 4,
+                    accommodation: 5,
+                    nightlife: 4
+                },
+                text: 'Lisbon is perfect for solo female travelers! The city is very walkable, public transport is excellent, and locals are incredibly friendly. The only thing to watch for is pickpockets in tourist areas - keep your belongings secure and you\'ll have an amazing time.',
+                timestamp: '2 days ago',
+                helpful: 15,
+                type: 'solo',
+                verified: true
+            }
+        ];
+        
+        // Initialize community page
+        function initializeCommunity() {
+            currentReviews = [...sampleReviews];
+            renderReviews();
+            initializeStarRatings();
+            initializeFilters();
+            initializeReviewForm();
+        }
+        
+        // Render reviews
+        function renderReviews() {
+            const container = document.getElementById('reviews-container');
+            container.innerHTML = currentReviews.map(review => createReviewHTML(review)).join('');
+            
+            // Add event listeners for helpful buttons
+            document.querySelectorAll('.helpful-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const reviewId = parseInt(this.dataset.reviewId);
+                    markHelpful(reviewId);
+                });
+            });
+        }
+        
+        function createReviewHTML(review) {
+            const avgRating = Object.values(review.rating).reduce((a, b) => a + b, 0) / 4;
+            const stars = '★'.repeat(Math.floor(avgRating)) + '☆'.repeat(5 - Math.floor(avgRating));
+            
+            return `
+                <div class="review-card safety-card rounded-xl p-6" data-review-id="${review.id}">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 rounded-full flex items-center justify-center text-white font-bold mr-4" style="background-color: ${review.color}">
+                                ${review.avatar}
+                            </div>
+                            <div>
+                                <div class="font-semibold text-charcoal">${review.name}</div>
+                                <div class="text-sm text-charcoal/60">${review.destination}</div>
+                                <div class="text-xs text-charcoal/50">${review.timestamp}</div>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <div class="star-rating text-lg">${stars}</div>
+                            ${review.verified ? '<div class="text-xs text-safety-green">✓ Verified</div>' : ''}
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <p class="text-charcoal/80 leading-relaxed">${review.text}</p>
+                    </div>
+                    
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-2 py-1 bg-sage/10 text-sage text-xs rounded">
+                            Street: ${review.rating.street}/5
+                        </span>
+                        <span class="px-2 py-1 bg-sage/10 text-sage text-xs rounded">
+                            Transport: ${review.rating.transport}/5
+                        </span>
+                        <span class="px-2 py-1 bg-sage/10 text-sage text-xs rounded">
+                            Accommodation: ${review.rating.accommodation}/5
+                        </span>
+                        <span class="px-2 py-1 bg-sage/10 text-sage text-xs rounded">
+                            Nightlife: ${review.rating.nightlife}/5
+                        </span>
+                    </div>
+                    
+                    <div class="flex items-center justify-between">
+                        <button class="helpful-btn flex items-center text-sm text-charcoal/60 hover:text-forest-green transition-colors" data-review-id="${review.id}">
+                            <span class="mr-1">👍</span>
+                            Helpful (${review.helpful})
+                        </button>
+                        <button onclick="reportReview(${review.id})" class="text-sm text-error-coral hover:underline">
+                            Report
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+        
+        // Initialize star ratings
+        function initializeStarRatings() {
+            document.querySelectorAll('.star-input').forEach(starGroup => {
+                const stars = starGroup.querySelectorAll('span');
+                const ratingType = starGroup.dataset.rating;
+                
+                stars.forEach((star, index) => {
+                    star.addEventListener('click', function() {
+                        const rating = parseInt(this.dataset.value);
+                        reviewRatings[ratingType] = rating;
+                        updateStarDisplay(starGroup, rating);
+                    });
+                    
+                    star.addEventListener('mouseenter', function() {
+                        const rating = parseInt(this.dataset.value);
+                        updateStarDisplay(starGroup, rating);
+                    });
+                });
+                
+                starGroup.addEventListener('mouseleave', function() {
+                    const currentRating = reviewRatings[ratingType] || 0;
+                    updateStarDisplay(starGroup, currentRating);
+                });
+            });
+        }
+        
+        function updateStarDisplay(starGroup, rating) {
+            const stars = starGroup.querySelectorAll('span');
+            stars.forEach((star, index) => {
+                star.textContent = index < rating ? '★' : '☆';
+            });
+        }
+        
+        // Review form functionality
+        function toggleReviewForm() {
+            const form = document.getElementById('review-form');
+            form.classList.toggle('expanded');
+        }
+        
+        function cancelReview() {
+            document.getElementById('review-form').classList.remove('expanded');
+            resetReviewForm();
+        }
+        
+        function resetReviewForm() {
+            document.getElementById('safety-review-form').reset();
+            reviewRatings = {};
+            document.querySelectorAll('.star-input').forEach(starGroup => {
+                updateStarDisplay(starGroup, 0);
+            });
+        }
+        
+        function initializeReviewForm() {
+            const form = document.getElementById('safety-review-form');
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                submitReview();
+            });
+        }
+        
+        function submitReview() {
+            const destination = document.getElementById('review-destination').value;
+            const type = document.getElementById('review-type').value;
+            const text = document.getElementById('review-text').value;
+            const anonymous = document.getElementById('anonymous-review').checked;
+            
+            if (!destination || !text || Object.keys(reviewRatings).length < 4) {
+                alert('Please fill in all required fields and complete all safety ratings.');
+                return;
+            }
+            
+            const newReview = {
+                id: Date.now(),
+                name: anonymous ? 'Anonymous' : 'You',
+                destination: document.querySelector(`#review-destination option[value="${destination}"]`).textContent,
+                avatar: anonymous ? 'A' : 'Y',
+                color: anonymous ? '#A8B5A0' : '#C4704A',
+                rating: { ...reviewRatings },
+                text: text,
+                timestamp: 'Just now',
+                helpful: 0,
+                type: type,
+                verified: false
+            };
+            
+            // Add to beginning of reviews array
+            currentReviews.unshift(newReview);
+            renderReviews();
+            
+            // Reset form
+            cancelReview();
+            
+            // Show success message
+            showSuccessMessage('Review submitted successfully! Thank you for contributing to our community.');
+        }
+        
+        // Filter functionality
+        function initializeFilters() {
+            document.querySelectorAll('.filter-tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const filter = this.dataset.filter;
+                    filterReviews(filter);
+                });
+            });
+        }
+        
+        function filterReviews(filter) {
+            let filteredReviews = [...sampleReviews];
+            
+            switch (filter) {
+                case 'recent':
+                    // Already sorted by timestamp
+                    break;
+                case 'high-rated':
+                    filteredReviews = filteredReviews.filter(review => {
+                        const avgRating = Object.values(review.rating).reduce((a, b) => a + b, 0) / 4;
+                        return avgRating >= 4;
+                    });
+                    break;
+                case 'my-reviews':
+                    // For demo, show all as "my reviews"
+                    break;
+                default:
+                    // Show all
+                    break;
+            }
+            
+            currentReviews = filteredReviews;
+            renderReviews();
+        }
+        
+        // Community interaction functions
+        function markHelpful(reviewId) {
+            const review = currentReviews.find(r => r.id === reviewId);
+            if (review) {
+                review.helpful++;
+                renderReviews();
+            }
+        }
+        
+        function reportReview(reviewId) {
+            alert('Review reported. Thank you for helping keep our community safe.');
+        }
+        
+        function connectMentor(mentorId) {
+            alert('Connection request sent! You\'ll receive a notification when they accept.');
+        }
+        
+        function connectBuddy(buddyId) {
+            alert('Buddy request sent! You can start planning your trip together.');
+        }
+        
+        function findMentor() {
+            alert('Mentor matching system activated! We\'ll find the perfect mentor for your travel style.');
+        }
+        
+        function findBuddy() {
+            alert('Safety buddy finder activated! We\'ll match you with compatible travel companions.');
+        }
+        
+        function loadMoreReviews() {
+            alert('Loading more reviews... (In a real app, this would fetch from the server)');
+        }
+        
+        function showSuccessMessage(message) {
+            const successDiv = document.createElement('div');
+            successDiv.className = 'fixed top-4 right-4 bg-safety-green text-white px-6 py-3 rounded-lg shadow-lg z-50';
+            successDiv.textContent = message;
+            
+            document.body.appendChild(successDiv);
+            
+            setTimeout(() => {
+                successDiv.remove();
+            }, 5000);
+        }
+        
+        // Initialize everything when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeCommunity();
+        });
+    </script>
+</body>
+</html>

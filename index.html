@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Safely - Empowering solo female travelers with real-time safety insights, community support, and personalized safety assessments. Join 50,000+ women traveling confidently.">
+    <meta name="keywords" content="solo female travel, travel safety, women travelers, safety assessment, travel community">
+    <title>Safely - Solo Female Travel Safety Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.12/typed.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.7.0/p5.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --forest-green: #2D5A3D;
+            --terracotta: #C4704A;
+            --sage: #A8B5A0;
+            --cream: #F7F5F3;
+            --charcoal: #3A3A3A;
+            --gold: #D4B896;
+            --safety-green: #6B8E5A;
+            --alert-amber: #D4A574;
+            --error-coral: #C67B5C;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--cream);
+            color: var(--charcoal);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, var(--forest-green), var(--terracotta));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .safety-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(45, 90, 61, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .safety-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(45, 90, 61, 0.15);
+        }
+        
+        .safety-meter {
+            background: conic-gradient(from 0deg, var(--error-coral) 0deg, var(--alert-amber) 120deg, var(--safety-green) 240deg, var(--safety-green) 360deg);
+        }
+        
+        .emergency-btn {
+            background: linear-gradient(135deg, var(--error-coral), #B85C3E);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(198, 123, 92, 0.7); }
+            50% { box-shadow: 0 0 0 10px rgba(198, 123, 92, 0); }
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: var(--terracotta);
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--terracotta);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .particle-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.3;
+        }
+        
+        .assessment-question {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        .assessment-question.visible {
+            opacity: 1;
+            transform: translateY(0);
+            transition: all 0.6s ease;
+        }
+    </style>
+</head>
+<body>
+    <!-- Particle Background -->
+    <div id="particle-bg" class="particle-bg"></div>
+    
+    <!-- Navigation -->
+    <nav class="bg-white/90 backdrop-blur-md border-b border-sage/20 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="text-2xl font-bold gradient-text">Safely</div>
+                    <div class="ml-2 text-sm text-sage">Solo Female Travel Safety</div>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="nav-link text-forest-green font-medium">Dashboard</a>
+                    <a href="destinations.html" class="nav-link text-charcoal">Destinations</a>
+                    <a href="community.html" class="nav-link text-charcoal">Community</a>
+                </div>
+                <button class="emergency-btn text-white px-4 py-2 rounded-lg font-semibold text-sm">
+                    🚨 Emergency SOS
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative py-12 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <h1 class="text-5xl font-bold gradient-text leading-tight">
+                        <span id="typed-text"></span>
+                    </h1>
+                    <p class="text-xl text-charcoal/80 leading-relaxed">
+                        Join 50,000+ women who travel confidently with real-time safety insights, 
+                        community support, and personalized safety assessments.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button onclick="startAssessment()" class="bg-forest-green text-white px-8 py-4 rounded-lg font-semibold hover:bg-opacity-90 transition-all transform hover:scale-105">
+                            Start Safety Assessment
+                        </button>
+                        <button onclick="scrollToCommunity()" class="border-2 border-terracotta text-terracotta px-8 py-4 rounded-lg font-semibold hover:bg-terracotta hover:text-white transition-all">
+                            View Community Reviews
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-3 gap-6 pt-6">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-forest-green">84%</div>
+                            <div class="text-sm text-charcoal/70">Worry About Safety</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-safety-green">92%</div>
+                            <div class="text-sm text-charcoal/70">Feel Safer With Preparation</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-terracotta">50K+</div>
+                            <div class="text-sm text-charcoal/70">Community Members</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative">
+                    <img src="resources/hero-solo-traveler.png" alt="Confident Solo Female Traveler" class="w-full h-auto rounded-2xl shadow-2xl">
+                    <div class="absolute inset-0 bg-gradient-to-t from-forest-green/20 to-transparent rounded-2xl"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Dashboard -->
+    <section class="py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                
+                <!-- Safety Assessment Panel -->
+                <div class="lg:col-span-1">
+                    <div class="safety-card rounded-2xl p-8 h-full">
+                        <h2 class="text-2xl font-bold text-forest-green mb-6">Safety Assessment</h2>
+                        <div id="assessment-container">
+                            <div class="text-center py-8">
+                                <div class="w-20 h-20 safety-meter rounded-full mx-auto mb-4 flex items-center justify-center">
+                                    <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center">
+                                        <span class="text-2xl font-bold text-forest-green" id="safety-score">--</span>
+                                    </div>
+                                </div>
+                                <p class="text-charcoal/70 mb-6">Get your personalized safety score</p>
+                                <button onclick="startAssessment()" class="w-full bg-terracotta text-white py-3 rounded-lg font-semibold hover:bg-opacity-90 transition-all">
+                                    Start Assessment
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Assessment Questions (Hidden Initially) -->
+                        <div id="assessment-questions" class="hidden space-y-6">
+                            <div class="assessment-question" data-question="0">
+                                <h3 class="font-semibold text-charcoal mb-3">What's your destination?</h3>
+                                <select id="destination" class="w-full p-3 border border-sage/30 rounded-lg focus:outline-none focus:border-terracotta">
+                                    <option value="">Select destination...</option>
+                                    <option value="iceland">Iceland</option>
+                                    <option value="japan">Japan</option>
+                                    <option value="portugal">Portugal</option>
+                                    <option value="thailand">Thailand</option>
+                                    <option value="morocco">Morocco</option>
+                                    <option value="india">India</option>
+                                    <option value="brazil">Brazil</option>
+                                    <option value="egypt">Egypt</option>
+                                </select>
+                            </div>
+                            
+                            <div class="assessment-question" data-question="1">
+                                <h3 class="font-semibold text-charcoal mb-3">How experienced are you with solo travel?</h3>
+                                <div class="space-y-2">
+                                    <label class="flex items-center">
+                                        <input type="radio" name="experience" value="1" class="mr-3">
+                                        <span>First time solo traveler</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="radio" name="experience" value="2" class="mr-3">
+                                        <span>Some solo travel experience</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="radio" name="experience" value="3" class="mr-3">
+                                        <span>Very experienced solo traveler</span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="assessment-question" data-question="2">
+                                <h3 class="font-semibold text-charcoal mb-3">What's your accommodation preference?</h3>
+                                <div class="space-y-2">
+                                    <label class="flex items-center">
+                                        <input type="radio" name="accommodation" value="hotel" class="mr-3">
+                                        <span>Hotel with 24/7 reception</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="radio" name="accommodation" value="hostel" class="mr-3">
+                                        <span>Hostel with good reviews</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="radio" name="accommodation" value="airbnb" class="mr-3">
+                                        <span>Airbnb with verified host</span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="assessment-question" data-question="3">
+                                <h3 class="font-semibold text-charcoal mb-3">Do you plan to use safety devices?</h3>
+                                <div class="space-y-2">
+                                    <label class="flex items-center">
+                                        <input type="checkbox" value="pepper-spray" class="mr-3">
+                                        <span>Pepper spray (where legal)</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" value="personal-alarm" class="mr-3">
+                                        <span>Personal alarm</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" value="airtag" class="mr-3">
+                                        <span>AirTag for tracking</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" value="insurance" class="mr-3">
+                                        <span>Travel insurance</span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="flex gap-3 mt-6">
+                                <button onclick="previousQuestion()" id="prev-btn" class="flex-1 border border-sage text-sage py-3 rounded-lg font-semibold opacity-50" disabled>
+                                    Previous
+                                </button>
+                                <button onclick="nextQuestion()" id="next-btn" class="flex-1 bg-forest-green text-white py-3 rounded-lg font-semibold">
+                                    Next
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Safety Dashboard -->
+                <div class="lg:col-span-1">
+                    <div class="safety-card rounded-2xl p-8 h-full">
+                        <h2 class="text-2xl font-bold text-forest-green mb-6">Safety Dashboard</h2>
+                        
+                        <div class="space-y-6">
+                            <div class="bg-sage/10 rounded-lg p-4">
+                                <h3 class="font-semibold text-charcoal mb-2">🚨 Current Alerts</h3>
+                                <div class="space-y-2 text-sm">
+                                    <div class="flex items-center justify-between">
+                                        <span>Increased harassment reports in Cairo</span>
+                                        <span class="text-error-coral text-xs">High</span>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <span>Transportation strikes in Paris</span>
+                                        <span class="text-alert-amber text-xs">Medium</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-safety-green/10 rounded-lg p-4">
+                                <h3 class="font-semibold text-charcoal mb-2">✅ Safe Destinations</h3>
+                                <div class="space-y-2 text-sm">
+                                    <div class="flex items-center justify-between">
+                                        <span>Iceland - Reykjavik</span>
+                                        <span class="text-safety-green text-xs">9.8/10</span>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <span>Japan - Tokyo</span>
+                                        <span class="text-safety-green text-xs">9.5/10</span>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <span>Portugal - Lisbon</span>
+                                        <span class="text-safety-green text-xs">9.2/10</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-gold/10 rounded-lg p-4">
+                                <h3 class="font-semibold text-charcoal mb-2">📊 Safety Trends</h3>
+                                <div id="trend-chart" class="h-32"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Community Highlights -->
+                <div class="lg:col-span-1">
+                    <div class="safety-card rounded-2xl p-8 h-full">
+                        <h2 class="text-2xl font-bold text-forest-green mb-6">Community</h2>
+                        
+                        <div class="space-y-6">
+                            <div class="border-l-4 border-terracotta pl-4">
+                                <div class="flex items-center mb-2">
+                                    <div class="w-8 h-8 bg-terracotta rounded-full flex items-center justify-center text-white text-sm font-bold mr-3">
+                                        S
+                                    </div>
+                                    <div>
+                                        <div class="font-semibold text-sm">Sarah M.</div>
+                                        <div class="text-xs text-charcoal/60">Tokyo, Japan</div>
+                                    </div>
+                                </div>
+                                <p class="text-sm text-charcoal/80">
+                                    "The subway safety tips here were spot on! Always use the women-only cars during rush hour."
+                                </p>
+                                <div class="flex items-center mt-2">
+                                    <div class="flex text-gold text-sm">★★★★★</div>
+                                    <span class="text-xs text-charcoal/60 ml-2">2 hours ago</span>
+                                </div>
+                            </div>
+                            
+                            <div class="border-l-4 border-safety-green pl-4">
+                                <div class="flex items-center mb-2">
+                                    <div class="w-8 h-8 bg-safety-green rounded-full flex items-center justify-center text-white text-sm font-bold mr-3">
+                                        M
+                                    </div>
+                                    <div>
+                                        <div class="font-semibold text-sm">Maria L.</div>
+                                        <div class="text-xs text-charcoal/60">Reykjavik, Iceland</div>
+                                    </div>
+                                </div>
+                                <p class="text-sm text-charcoal/80">
+                                    "Iceland is incredibly safe! Even walking alone at night felt completely secure."
+                                </p>
+                                <div class="flex items-center mt-2">
+                                    <div class="flex text-gold text-sm">★★★★★</div>
+                                    <span class="text-xs text-charcoal/60 ml-2">5 hours ago</span>
+                                </div>
+                            </div>
+                            
+                            <div class="border-l-4 border-alert-amber pl-4">
+                                <div class="flex items-center mb-2">
+                                    <div class="w-8 h-8 bg-alert-amber rounded-full flex items-center justify-center text-white text-sm font-bold mr-3">
+                                        A
+                                    </div>
+                                    <div>
+                                        <div class="font-semibold text-sm">Aisha K.</div>
+                                        <div class="text-xs text-charcoal/60">Marrakech, Morocco</div>
+                                    </div>
+                                </div>
+                                <p class="text-sm text-charcoal/80">
+                                    "Dress conservatively and book female guides through verified agencies. The souks are amazing but overwhelming!"
+                                </p>
+                                <div class="flex items-center mt-2">
+                                    <div class="flex text-gold text-sm">★★★☆☆</div>
+                                    <span class="text-xs text-charcoal/60 ml-2">1 day ago</span>
+                                </div>
+                            </div>
+                            
+                            <button onclick="window.location.href='community.html'" class="w-full border-2 border-forest-green text-forest-green py-3 rounded-lg font-semibold hover:bg-forest-green hover:text-white transition-all">
+                                Join Community
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Emergency Resources -->
+    <section class="py-16 bg-forest-green/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-forest-green mb-4">Emergency Resources</h2>
+                <p class="text-xl text-charcoal/80">Always accessible, always here to help</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="safety-card rounded-2xl p-6 text-center">
+                    <div class="w-16 h-16 bg-error-coral rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-white text-2xl">🚨</span>
+                    </div>
+                    <h3 class="text-xl font-semibold text-charcoal mb-2">Emergency SOS</h3>
+                    <p class="text-charcoal/70 mb-4">One-click emergency contact with local authorities and trusted contacts</p>
+                    <button class="bg-error-coral text-white px-6 py-3 rounded-lg font-semibold hover:bg-opacity-90 transition-all">
+                        Activate SOS
+                    </button>
+                </div>
+                
+                <div class="safety-card rounded-2xl p-6 text-center">
+                    <div class="w-16 h-16 bg-terracotta rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-white text-2xl">📞</span>
+                    </div>
+                    <h3 class="text-xl font-semibold text-charcoal mb-2">24/7 Support</h3>
+                    <p class="text-charcoal/70 mb-4">Round-the-clock access to safety experts and community support</p>
+                    <button class="bg-terracotta text-white px-6 py-3 rounded-lg font-semibold hover:bg-opacity-90 transition-all">
+                        Get Support
+                    </button>
+                </div>
+                
+                <div class="safety-card rounded-2xl p-6 text-center">
+                    <div class="w-16 h-16 bg-safety-green rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-white text-2xl">📍</span>
+                    </div>
+                    <h3 class="text-xl font-semibold text-charcoal mb-2">Location Sharing</h3>
+                    <p class="text-charcoal/70 mb-4">Secure location sharing with trusted contacts and emergency services</p>
+                    <button class="bg-safety-green text-white px-6 py-3 rounded-lg font-semibold hover:bg-opacity-90 transition-all">
+                        Share Location
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-charcoal text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <div class="text-3xl font-bold gradient-text mb-4">Safely</div>
+                <p class="text-white/80 mb-6">Empowering women to travel with confidence and safety</p>
+                <div class="text-sm text-white/60">
+                    © 2024 Safely. Built with ❤️ for the solo female travel community.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>
